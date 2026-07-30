@@ -359,6 +359,19 @@ export default function PropertyDetail() {
               <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm">
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2 sm:mb-4">Descripcion</h2>
                 <p className="text-gray-600 leading-relaxed text-sm sm:text-lg">{property.description}</p>
+                <div className="mt-4 sm:mt-6 pt-4 border-t border-gray-100 space-y-2">
+                  <p className="text-gray-400 text-xs sm:text-sm italic leading-relaxed">
+                    La información contenida en esta publicación es proporcionada por el propietario y se
+                    considera confiable; sin embargo, está sujeta a cambios sin previo aviso. La disponibilidad,
+                    precio, características y condiciones deberán confirmarse antes de cualquier operación.
+                    Las imágenes son ilustrativas y pueden no reflejar el estado actual del inmueble.
+                  </p>
+                  <p className="text-gray-400 text-xs sm:text-sm italic leading-relaxed">
+                    La información aquí publicada tiene fines informativos y está sujeta a verificación
+                    documental. Las operaciones inmobiliarias se realizan conforme a la legislación aplicable
+                    y, cuando corresponda, a la NOM-247-SE-2021 y demás disposiciones vigentes.
+                  </p>
+                </div>
               </div>
 
               {/* Features */}
@@ -507,8 +520,17 @@ export default function PropertyDetail() {
               <span className="text-[9px] sm:text-[10px] text-gray-400 tracking-wider uppercase">Real Estate</span>
             </div>
           </Link>
-          <p className="text-gray-400 text-sm sm:text-base mb-4 sm:mb-6">Propiedades en Nayarit, Jalisco y Sinaloa</p>
+          <p className="text-gray-400 text-sm sm:text-base mb-1">Asesoría Profesional en Bienes Raíces</p>
+          <p className="text-gray-400 text-sm sm:text-base mb-4 sm:mb-6">Venta | Renta | Administración | Inversión</p>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs sm:text-sm text-gray-400 mb-4 sm:mb-6">
+            <Link href="/privacidad" className="hover:text-white transition-colors">Aviso de Privacidad</Link>
+            <Link href="/aviso-legal" className="hover:text-white transition-colors">Aviso Legal</Link>
+            <Link href="/terminos" className="hover:text-white transition-colors">Términos y Condiciones</Link>
+            <Link href="/cookies" className="hover:text-white transition-colors">Política de Cookies</Link>
+          </div>
           <p className="text-gray-500 text-xs sm:text-sm">&copy; 2026 Prisma Real Estate. Todos los derechos reservados.</p>
+          <p className="text-gray-500 text-xs sm:text-sm mt-1">La información publicada podrá modificarse sin previo aviso.</p>
+          <p className="text-gray-500 text-xs sm:text-sm mt-1">Los servicios de intermediación inmobiliaria se prestan conforme al Contrato de Adhesión registrado ante PROFECO.</p>
         </div>
       </footer>
 

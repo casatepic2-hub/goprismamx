@@ -765,8 +765,11 @@ function HomeContent() {
                   <span className="text-[10px] text-gray-400 tracking-wider uppercase">Real Estate</span>
                 </div>
               </div>
+              <p className="text-gray-400 mb-1 max-w-md">
+                Asesoría Profesional en Bienes Raíces
+              </p>
               <p className="text-gray-400 mb-6 max-w-md">
-                Propiedades en venta y renta en Nayarit, Jalisco y Sinaloa.
+                Venta | Renta | Administración | Inversión
               </p>
               <div className="flex gap-4">
                 <a href="https://www.facebook.com/GioRomerolo" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-red-600 transition-colors">
@@ -792,10 +795,16 @@ function HomeContent() {
               <h4 className="font-bold text-lg mb-4">Legal</h4>
               <ul className="space-y-3 text-gray-400">
                 <li>
+                  <Link href="/privacidad" className="hover:text-white transition-colors">Aviso de Privacidad</Link>
+                </li>
+                <li>
+                  <Link href="/aviso-legal" className="hover:text-white transition-colors">Aviso Legal</Link>
+                </li>
+                <li>
                   <Link href="/terminos" className="hover:text-white transition-colors">Términos y Condiciones</Link>
                 </li>
                 <li>
-                  <Link href="/privacidad" className="hover:text-white transition-colors">Aviso de Privacidad</Link>
+                  <Link href="/cookies" className="hover:text-white transition-colors">Política de Cookies</Link>
                 </li>
                 <li className="flex items-center gap-2 pt-2">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -809,6 +818,8 @@ function HomeContent() {
 
           <div className="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
             <p>&copy; 2026 Prisma Real Estate. Todos los derechos reservados.</p>
+            <p className="mt-2">La información publicada podrá modificarse sin previo aviso.</p>
+            <p className="mt-2">Los servicios de intermediación inmobiliaria se prestan conforme al Contrato de Adhesión registrado ante PROFECO.</p>
           </div>
         </div>
       </footer>

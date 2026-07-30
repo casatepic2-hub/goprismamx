@@ -98,10 +98,21 @@ export default function TerminosPage() {
             </p>
 
             <h3 className="text-lg font-medium text-gray-900 mb-2">4.3 Servicios de Intermediación</h3>
-            <p className="text-gray-700">
+            <p className="text-gray-700 mb-4">
               Prisma Real Estate puede ofrecer servicios de intermediación inmobiliaria, ayudando a conectar
               compradores y vendedores, o arrendadores y arrendatarios. Las comisiones por dichos
-              servicios serán acordadas caso por caso.
+              servicios serán acordadas caso por caso. Los servicios de intermediación inmobiliaria se
+              prestan conforme al Contrato de Adhesión registrado ante PROFECO.
+            </p>
+
+            <h3 className="text-lg font-medium text-gray-900 mb-2">4.4 Precios y Gastos</h3>
+            <p className="text-gray-700 mb-4">
+              Todos los precios podrán modificarse sin previo aviso.
+            </p>
+            <p className="text-gray-700">
+              Los gastos notariales, impuestos, derechos, avalúos, honorarios, créditos, escrituración
+              y demás gastos derivados de la operación no se encuentran incluidos salvo manifestación
+              expresa.
             </p>
           </section>
 
