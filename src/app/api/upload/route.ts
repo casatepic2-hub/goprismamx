@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { put } from '@vercel/blob';
+import { isAdminRequest } from '@/lib/auth';
 
 export async function POST(request: NextRequest) {
   try {
-    const adminToken = request.cookies.get('admin_token')?.value;
-    if (adminToken !== process.env.ADMIN_PASSWORD) {
+    if (!isAdminRequest(request)) {
       return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
     }
 

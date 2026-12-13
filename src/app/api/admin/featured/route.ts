@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSetting, upsertSetting } from '@/lib/db';
+import { isAdminRequest } from '@/lib/auth';
 
 interface FeaturedSettings {
   rentFeatured: string[];
@@ -18,8 +19,7 @@ const DEFAULT_SETTINGS: FeaturedSettings = {
 // GET - Fetch featured properties settings (admin only)
 export async function GET(request: NextRequest) {
   try {
-    const adminToken = request.cookies.get('admin_token')?.value;
-    if (adminToken !== process.env.ADMIN_PASSWORD) {
+    if (!isAdminRequest(request)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
@@ -47,8 +47,7 @@ export async function GET(request: NextRequest) {
 // PATCH - Update featured properties settings (admin only)
 export async function PATCH(request: NextRequest) {
   try {
-    const adminToken = request.cookies.get('admin_token')?.value;
-    if (adminToken !== process.env.ADMIN_PASSWORD) {
+    if (!isAdminRequest(request)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

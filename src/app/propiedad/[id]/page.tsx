@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useParams, useSearchParams } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import { Property, formatPrice } from '@/data/properties'
 import { ReviewsCompact } from '@/components/ReviewsWidget'
 
@@ -18,7 +18,6 @@ function getWhatsAppUrl(property: Property) {
 
 export default function PropertyDetail() {
   const params = useParams()
-  const searchParams = useSearchParams()
   const [property, setProperty] = useState<Property | null>(null)
   const [allProperties, setAllProperties] = useState<Property[]>([])
   const [loading, setLoading] = useState(true)
@@ -30,8 +29,11 @@ export default function PropertyDetail() {
   const [deactivated, setDeactivated] = useState(false)
   const [featuredForSimilar, setFeaturedForSimilar] = useState<{ rentIds: string[]; saleIds: string[] }>({ rentIds: [], saleIds: [] })
 
-  const adminPass = searchParams.get('pass')
-  const isAdmin = adminPass === 'qqww1234'
+  const [isAdmin, setIsAdmin] = useState(false)
+
+  useEffect(() => {
+    fetch('/api/admin/login', { cache: 'no-store' }).then((r) => setIsAdmin(r.ok)).catch(() => {})
+  }, [])
 
   const handleDeactivate = async () => {
     if (!property || deactivating) return
@@ -39,7 +41,7 @@ export default function PropertyDetail() {
     try {
       const res = await fetch(`/api/properties/${property.id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'x-admin-pass': adminPass || '' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ available: false })
       })
       if (res.ok) setDeactivated(true)

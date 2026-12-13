@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPropertyById, updateProperty, deleteProperty } from '@/lib/db';
+import { isAdminRequest } from '@/lib/auth';
 
 // GET single property
 export async function GET(
@@ -15,8 +16,7 @@ export async function GET(
     }
 
     // Check if property is unavailable and user is not admin
-    const adminPass = request.nextUrl.searchParams.get('pass');
-    const isAdmin = adminPass === 'qqww1234';
+    const isAdmin = isAdminRequest(request);
 
     if (property.available === false && !isAdmin) {
       return NextResponse.json({ error: 'Property not available' }, { status: 404 });
@@ -37,14 +37,7 @@ export async function PATCH(
   try {
     const { id } = await params;
 
-    const adminToken = request.cookies.get('admin_token')?.value;
-    const adminPass = request.headers.get('x-admin-pass');
-
-    const isAuthorized =
-      adminToken === process.env.ADMIN_PASSWORD ||
-      adminPass === 'qqww1234';
-
-    if (!isAuthorized) {
+    if (!isAdminRequest(request)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
@@ -69,9 +62,8 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
-    const adminToken = request.cookies.get('admin_token')?.value;
 
-    if (adminToken !== process.env.ADMIN_PASSWORD) {
+    if (!isAdminRequest(request)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

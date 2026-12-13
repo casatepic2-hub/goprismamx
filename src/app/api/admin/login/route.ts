@@ -1,4 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { adminSessionToken, isAdminRequest } from '@/lib/auth';
+
+export async function GET(request: NextRequest) {
+  const headers = { 'Cache-Control': 'no-store' };
+  if (isAdminRequest(request)) {
+    return NextResponse.json({ authenticated: true }, { headers });
+  }
+  return NextResponse.json({ authenticated: false }, { status: 401, headers });
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -11,10 +20,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const token = adminSessionToken();
+    if (!token) {
+      return NextResponse.json(
+        { error: 'Admin not configured' },
+        { status: 500 }
+      );
+    }
+
     const response = NextResponse.json({ success: true });
 
     // Set cookie
-    response.cookies.set('admin_token', process.env.ADMIN_PASSWORD!, {
+    response.cookies.set('admin_token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',

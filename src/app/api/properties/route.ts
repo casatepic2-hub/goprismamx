@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getProperties, createProperty } from '@/lib/db';
+import { isAdminRequest } from '@/lib/auth';
 
 // GET - Fetch all properties
 export async function GET(request: NextRequest) {
@@ -27,8 +28,7 @@ export async function GET(request: NextRequest) {
 // POST - Create new property (admin only)
 export async function POST(request: NextRequest) {
   try {
-    const adminToken = request.cookies.get('admin_token')?.value;
-    if (adminToken !== process.env.ADMIN_PASSWORD) {
+    if (!isAdminRequest(request)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
