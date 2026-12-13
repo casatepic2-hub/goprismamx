@@ -358,7 +358,7 @@ export default function PropertyDetail() {
               {/* Description */}
               <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-sm">
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2 sm:mb-4">Descripcion</h2>
-                <p className="text-gray-600 leading-relaxed text-sm sm:text-lg">{property.description}</p>
+                <p className="text-gray-600 leading-relaxed text-sm sm:text-lg whitespace-pre-line break-words">{property.description}</p>
                 <div className="mt-4 sm:mt-6 pt-4 border-t border-gray-100 space-y-2">
                   <p className="text-gray-400 text-xs sm:text-sm italic leading-relaxed">
                     La información contenida en esta publicación es proporcionada por el propietario y se

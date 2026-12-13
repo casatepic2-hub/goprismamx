@@ -19,7 +19,7 @@ const tips = {
   bathrooms: 'Número de baños. Usa .5 para medio baño. Ej: 2.5 = 2 completos + 1 medio',
   area: 'Metros cuadrados construidos. Escribe con unidad. Ej: "276 m²"',
   lotSize: 'Metros cuadrados totales del terreno. Ej: "245 m²"',
-  features: 'Agrega una por una. Ej: "Cochera 2 autos", "Cocina equipada", "Calentador solar"',
+  features: 'Agrega una por una. Ej: "Cochera 2 autos", "Cocina equipada", "Calentador solar". Si pegas varias líneas, cada línea se convierte en una característica.',
   images: 'La primera foto es la imagen principal del anuncio. Puedes reordenar.',
   video: 'URL de YouTube o TikTok con video de la propiedad (opcional).',
   isBusinessProperty: 'Marca si es local, oficina o negocio que genera ingresos.',
@@ -152,6 +152,17 @@ export default function AddPropertyForm({ onPropertyCreated }: AddPropertyFormPr
 
   function addFeature() {
     setFeatures([...features, ''])
+  }
+
+  function pasteFeatures(index: number, text: string, selectionStart: number, selectionEnd: number): boolean {
+    const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
+    if (lines.length < 2) return false
+    const v = features[index] ?? ''
+    const newChips = [...lines]
+    newChips[0] = v.slice(0, selectionStart) + lines[0]
+    newChips[newChips.length - 1] = lines[lines.length - 1] + v.slice(selectionEnd)
+    setFeatures((prev) => [...prev.slice(0, index), ...newChips, ...prev.slice(index + 1)])
+    return true
   }
 
   function updateFeature(index: number, value: string) {
@@ -563,6 +574,14 @@ export default function AddPropertyForm({ onPropertyCreated }: AddPropertyFormPr
                 type="text"
                 value={f}
                 onChange={(e) => updateFeature(i, e.target.value)}
+                onPaste={(e) => {
+                  const text = e.clipboardData.getData('text/plain')
+                  if (!/\r?\n/.test(text)) return
+                  const el = e.currentTarget
+                  const start = el.selectionStart ?? el.value.length
+                  const end = el.selectionEnd ?? el.value.length
+                  if (pasteFeatures(i, text, start, end)) e.preventDefault()
+                }}
                 placeholder="Ej: 3 Recámaras amplias"
                 className="flex-1 px-3 py-2 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
